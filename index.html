@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пекарня «Бурек» — редизайн сайта: до и после</title>
+<meta name="description" content="Кейс редизайна: как сайт пекарни превратился из визитки 2010 года в современный сайт с меню и заказом.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;overflow-x:clip}
+/* ===== переключатель ===== */
+.sw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100;background:#111;color:#fff;border-radius:100px;padding:6px;display:flex;align-items:center;gap:4px;box-shadow:0 14px 40px rgba(0,0,0,.35);font:500 14px Rubik,sans-serif}
+.sw button{border:0;background:none;color:#aaa;padding:11px 20px;border-radius:100px;cursor:pointer;font:500 14px Rubik;white-space:nowrap}
+.sw button.on{background:#fff;color:#111}
+.sw .nt{border-left:1px solid #333;padding-left:10px;margin-left:4px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#ccc;padding-right:12px;user-select:none}
+.sw .nt input{accent-color:#F25C05}
+body.before .after,body.after .before{display:none}
+/* ===== ДО ===== */
+.before{background:#E8E1C9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23E8E1C9'/%3E%3Crect width='1' height='1' fill='%23D2C8A8'/%3E%3C/svg%3E");font:13px 'Times New Roman',serif;color:#333;min-height:100vh;padding:10px 0 100px}
+.before .pg{width:780px;max-width:100%;margin:0 auto;background:#FFFDF2;border:3px double #8B4513}
+.before .hdr{background:linear-gradient(#C0392B,#7B1E14);color:#FFD700;text-align:center;padding:14px;font:bold 34px 'Comic Sans MS','Comic Sans',cursive;text-shadow:2px 2px 0 #000}
+.before .hdr small{display:block;font:italic 14px 'Times New Roman';color:#fff;text-shadow:none}
+.before .mq{background:#000;color:#0F0;font:bold 13px Arial;padding:4px 0;overflow:hidden;white-space:nowrap}.before .mq span{display:inline-block;padding-left:100%;animation:mq 16s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.before .nav{background:#DDD;border-bottom:2px solid #999;text-align:center;padding:5px}.before .nav a{color:#00E;margin:0 6px;font:bold 13px Arial}
+.before table{width:100%;border-collapse:collapse}.before td{vertical-align:top;padding:8px}
+.before .side{width:180px;background:#F3E9C6;border-right:1px dashed #8B4513;font:12px Verdana}
+.before .side b{display:block;background:#8B4513;color:#fff;padding:3px 6px;margin:8px 0 4px}
+.before h2{font:bold 20px Georgia;color:#7B1E14;border-bottom:1px solid #ccc;margin:8px 0}
+.before .menu td{border:1px solid #bbb;padding:4px 6px;font:12px Arial}.before .menu tr:nth-child(odd){background:#F7F0D8}
+.before .ph{width:100%;height:150px;background:#ccc;display:flex;align-items:center;justify-content:center;color:#666;border:1px solid #999;font:italic 12px Arial}
+.before .cnt{font:11px Arial;text-align:center;padding:8px;background:#DDD;border-top:2px solid #999}
+.before .blink{animation:bl 1s steps(1) infinite;color:red;font-weight:bold}@keyframes bl{50%{opacity:0}}
+.before .counter{display:inline-block;background:#000;color:#0F0;font:bold 12px 'Courier New';padding:1px 4px;letter-spacing:2px}
+/* ===== ПОСЛЕ ===== */
+.after{--cr:#FFF6EA;--or:#F25C05;--br:#3B1F12;--ye:#FFC94A;background:var(--cr);color:var(--br);font:400 17px/1.6 Rubik,sans-serif;padding-bottom:90px}
+.after h1,.after h2,.after h3{margin:0;font-weight:900;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}.after p{margin:0}.after a{color:inherit}
+.after .w{max-width:1240px;margin:0 auto;padding:0 22px}
+.after header{display:flex;justify-content:space-between;align-items:center;height:80px}
+.after .lg{font:900 30px Rubik;text-decoration:none;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}.after .lg i{width:36px;height:36px;border-radius:50%;background:var(--or);display:inline-block;position:relative}
+.after .lg i::after{content:"";position:absolute;inset:9px;border-radius:50%;border:3px solid var(--cr);border-right-color:transparent;transform:rotate(30deg)}
+.after nav{display:flex;gap:26px;font-weight:500}.after nav a{text-decoration:none}
+.after .bt{display:inline-flex;align-items:center;gap:8px;background:var(--br);color:var(--cr);border:0;border-radius:100px;padding:15px 26px;font:700 15px Rubik;cursor:pointer;text-decoration:none}
+.after .bt.o{background:var(--or);color:#fff}
+.after .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding-top:30px;padding-bottom:60px}
+.after .hero h1{font-size:clamp(56px,8.6vw,136px)}.after .hero h1 em{font-style:normal;color:var(--or)}
+.after .hand{font:600 30px Caveat;color:var(--or);transform:rotate(-4deg);display:inline-block}
+.after .plate{aspect-ratio:1;border-radius:50%;background:var(--ye);position:relative;display:grid;place-items:center}
+.after .plate svg{width:86%;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.after .stk{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 10px 30px rgba(59,31,18,.15);font-size:15px}
+.after .tick{background:var(--br);color:var(--cr);overflow:hidden;white-space:nowrap;padding:16px 0;font:900 26px Rubik;text-transform:uppercase}.after .tick div{display:inline-block;animation:mq2 20s linear infinite}.after .tick span{margin:0 22px}.after .tick b{color:var(--ye)}
+@keyframes mq2{to{transform:translateX(-50%)}}
+.after section{padding:90px 0}
+.after .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}.after .sh h2{font-size:clamp(44px,6vw,88px)}
+.after .tabs{display:flex;gap:8px;flex-wrap:wrap}.after .tabs button{border:2px solid var(--br);background:none;border-radius:100px;padding:10px 18px;font:700 14px Rubik;cursor:pointer;color:var(--br)}.after .tabs button.on{background:var(--br);color:var(--cr)}
+.after .mn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.after .it{background:#fff;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .25s}
+.after .it:hover{transform:rotate(-1deg) translateY(-4px)}
+.after .it .im{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;margin-bottom:6px}.after .it .im svg{width:70%}
+.after .it h3{font-size:24px}.after .it p{font-size:14px;color:#7A5B4A}
+.after .it .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}.after .it .pr{font:900 22px Rubik}
+.after .it .ad{width:46px;height:46px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:24px;cursor:pointer}
+.after .tray{position:fixed;left:50%;bottom:86px;transform:translate(-50%,300%);visibility:hidden;background:var(--br);color:var(--cr);border-radius:20px;padding:12px 12px 12px 22px;display:flex;align-items:center;gap:20px;z-index:90;transition:.4s;box-shadow:0 20px 50px rgba(0,0,0,.3);white-space:nowrap}.after .tray.op{transform:translate(-50%,0);visibility:visible}
+.after .ab{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.after .ab>div{border-radius:32px;padding:40px}.after .ab h3{font-size:44px;margin-bottom:14px}
+.after .hours{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin-top:18px;font-weight:500}
+.after footer{padding:40px 0;font-size:14px;color:#7A5B4A}.after footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* ===== заметки ===== */
+.note{position:absolute;z-index:50;background:#F25C05;color:#fff;font:500 13px/1.35 Rubik,sans-serif;padding:8px 12px;border-radius:12px;max-width:230px;box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:none;display:none}
+.note b{display:block;font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.note::before{content:attr(data-n);position:absolute;left:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+body.notes .note{display:block}
+.rel{position:relative}
+@media(max-width:860px){.after nav{display:none}.after .hero,.after .ab{grid-template-columns:1fr}.after .mn{grid-template-columns:1fr 1fr;gap:12px}.after .it{padding:12px;border-radius:20px}.after .it h3{font-size:17px}.after .it p{display:none}.after .it .pr{font-size:18px}.after .it .ad{width:38px;height:38px}
+ .after .ab>div{padding:26px}.after .plate{max-width:380px;width:100%;margin:0 auto}.sw button{padding:10px 14px}.sw .nt span{display:none}.note{max-width:170px;font-size:12px}
+ .before{font-size:12px}.before .side{display:none}.before .hdr{font-size:24px}}
+</style>
+</head>
+<body class="after">
+<!-- ========== ДО ========== -->
+<div class="before"><div class="pg">
+ <div class="hdr">~*~ ПЕКАРНЯ БУРЕК ~*~<small>Добро пожаловать на наш официальный сайт!!!</small></div>
+ <div class="mq"><span>*** ВНИМАНИЕ!!! У НАС НОВЫЕ ЦЕНЫ!!! *** ЗВОНИТЕ ПО ТЕЛЕФОНУ *** СВЕЖАЯ ВЫПЕЧКА КАЖДЫЙ ДЕНЬ *** ВНИМАНИЕ!!! ***</span></div>
+ <div class="nav"><a href="#">Главная</a>|<a href="#">О нас</a>|<a href="#">Продукция</a>|<a href="#">Цены</a>|<a href="#">Гостевая книга</a>|<a href="#">Контакты</a></div>
+ <table><tr><td class="side"><b>НОВОСТИ</b>12.03.2016 — сайт открылся!<br>01.06.2017 — новые цены<br><b>МЫ В СОЦСЕТЯХ</b><u style="color:#00E">Одноклассники</u><br><b>ОПРОС</b>Как вам наш сайт?<br><input type="radio" name="o"> Хорошо<br><input type="radio" name="o"> Отлично<br><button>Голосовать</button><br><b>СЧЁТЧИК</b><span class="counter">004817</span></td>
+ <td><h2>Добро пожаловать!</h2><p>Наша пекарня работает с 1999 года и предлагает своим клиентам широкий ассортимент хлебобулочных изделий высокого качества по доступным ценам. Мы используем только качественные ингредиенты. Приходите к нам и вы не пожалеете!!! Также мы принимаем заказы на торты и выпечку для праздников, свадеб, дней рождения и корпоративов. Подробности по телефону.</p><br>
+ <div class="ph">[ фото пекарни.jpg — 2.4 МБ ]</div><br>
+ <h2>Наша продукция и цены <span class="blink">NEW!</span></h2>
+ <table class="menu"><tr><td><b>Наименование</b></td><td><b>Цена</b></td></tr><tr><td>Бурек с мясом</td><td>220 дин.</td></tr><tr><td>Бурек с сыром</td><td>200 дин.</td></tr><tr><td>Бурек с картошкой</td><td>190 дин.</td></tr><tr><td>Пита с яблоком</td><td>180 дин.</td></tr><tr><td>Кифла</td><td>60 дин.</td></tr><tr><td>Йогурт</td><td>90 дин.</td></tr><tr><td colspan="2"><i>Цены могут меняться. Уточняйте по телефону.</i></td></tr></table><br>
+ <p><b>Адрес:</b> ул. Неманина 00 (рядом с остановкой)<br><b>Тел:</b> 011/000-000 <b>Моб:</b> 06x/000-00-00<br><b>Время работы:</b> с 6 до 22 кроме воскресенья</p></td></tr></table>
+ <div class="cnt">© 2016 Пекарня Бурек. Все права защищены. Сайт оптимизирован для Internet Explorer 8 и разрешения 1024×768.<br><br><i>Демо-проект студии noise: «как было» — собирательный образ, компания вымышленная.</i></div>
+</div></div>
+
+<!-- ========== ПОСЛЕ ========== -->
+<div class="after">
+<div class="w rel"><header><a class="lg" href="#"><i></i>Бурек</a><nav><a href="#menu">Меню</a><a href="#about">Где мы</a><a href="#about">Часы работы</a></nav><a class="bt o" href="#menu">Заказать</a></header>
+<span class="note" data-n="1" style="left:0;top:80px"><b>Было: 6 пунктов меню</b>Оставили 3 — по задачам гостя: что поесть, где, когда открыто.</span></div>
+<div class="w hero rel">
+ <div><span class="hand">горячий с 6 утра ✦</span><h1>Бурек <em>прямо</em> из печи</h1><p style="font-size:19px;color:#7A5B4A;margin:22px 0 30px;max-width:460px">Семейная пекарня на Врачаре с 1999 года. Закажите онлайн — заберёте без очереди через 15 минут.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="bt o" href="#menu">Смотреть меню</a><a class="bt" href="#about">Как добраться</a></div></div>
+ <div class="plate" style="position:relative"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#E9A24A"/>
+ <g fill="none" stroke="#B86A1C" stroke-width="5" stroke-linecap="round"><path d="M100 100 m-10 0 a10 10 0 1 1 20 0 a20 20 0 1 1 -40 0 a30 30 0 1 1 60 0 a40 40 0 1 1 -80 0 a50 50 0 1 1 100 0 a60 60 0 1 1 -120 0 a70 70 0 1 1 140 0"/></g>
+ <circle cx="70" cy="60" r="3" fill="#3B1F12"/><circle cx="130" cy="80" r="3" fill="#3B1F12"/><circle cx="110" cy="140" r="3" fill="#3B1F12"/><circle cx="60" cy="125" r="3" fill="#3B1F12"/></svg>
+ <span class="stk" style="left:-4%;top:16%">⭐ 4,8 в Google</span><span class="stk" style="right:-2%;bottom:18%">🔥 250 RSD</span></div>
+ <span class="note" data-n="2" style="left:22px;top:250px"><b>Было: «Добро пожаловать!!!»</b>Заголовок теперь говорит, что здесь продают и почему стоит зайти.</span>
+ <span class="note" data-n="3" style="right:30px;top:30px"><b>Было: фото 2,4 МБ</b>Лёгкая иллюстрация + рейтинг Google вместо тяжёлой картинки.</span>
+</div>
+<div class="tick"><div><span>Мясо</span><b>✦</b><span>Сыр</span><b>✦</b><span>Картошка</span><b>✦</b><span>Яблоко</span><b>✦</b><span>Вишня</span><b>✦</b><span>Мясо</span><b>✦</b><span>Сыр</span><b>✦</b><span>Картошка</span><b>✦</b><span>Яблоко</span><b>✦</b><span>Вишня</span><b>✦</b></div></div>
+
+<section id="menu"><div class="w rel"><div class="sh"><h2>Меню</h2><div class="tabs" id="tabs"><button class="on" data-c="all">Всё</button><button data-c="b">Буреки</button><button data-c="s">Сладкое</button><button data-c="d">Напитки</button></div></div>
+<div class="mn" id="mn"></div>
+<span class="note" data-n="4" style="right:20px;top:-10px"><b>Было: таблица «уточняйте по телефону»</b>Карточки с ценой и кнопкой заказа — без звонка.</span></div></section>
+
+<section id="about" style="padding-top:0"><div class="w ab rel">
+ <div style="background:var(--br);color:var(--cr)"><h3>Где мы</h3><p style="opacity:.8">Белград, Врачар, Неманина 00 — 2 минуты от остановки «Славия».</p>
+ <svg viewBox="0 0 400 180" style="width:100%;margin-top:20px;border-radius:18px;background:#4E2C1C"><g stroke="#6B4130" stroke-width="12"><path d="M0 60 H400M0 140 H400M120 0 V180M300 0 V180"/></g><circle cx="210" cy="100" r="26" fill="#F25C05" opacity=".3"><animate attributeName="r" values="14;30;14" dur="2s" repeatCount="indefinite"/></circle><circle cx="210" cy="100" r="10" fill="#F25C05"/><text x="226" y="92" fill="#FFF6EA" font-family="Rubik" font-weight="700" font-size="14">Бурек</text></svg></div>
+ <div style="background:var(--ye)"><h3>Открыто</h3><p id="openNow" style="font-weight:700;font-size:20px"></p><div class="hours"><span>Пн–Сб</span><span>06:00 – 22:00</span><span>Вс</span><span>07:00 – 15:00</span></div><p style="margin-top:18px">📞 +381 11 000 0000 · Viber</p></div>
+ <span class="note" data-n="5" style="left:30px;top:-20px"><b>Было: адрес текстом внизу</b>Карта и статус «открыто сейчас» — главные вопросы гостя.</span>
+</div></section>
+<footer><div class="w"><span>© 2026 Пекарня «Бурек» · Белград</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+<div class="tray" id="tray"><span id="trt"></span><button class="bt o" id="trb">Оформить</button></div>
+</div>
+
+<div class="sw"><button data-v="before">Было</button><button data-v="after" class="on">Стало</button><label class="nt"><input type="checkbox" id="nt"> <span>Что изменили</span></label></div>
+<script>
+const $=id=>document.getElementById(id);
+const M=[['Бурек с мясом','b',250,'Хрустящее тесто, рубленая говядина','#E9A24A'],['Бурек с сыром','b',230,'Домашний сир и каймак','#F2D48A'],['Бурек с картошкой','b',220,'Картофель и лук, постный','#E8B86A'],['Бурек со шпинатом','b',230,'Шпинат и брынза','#9CC27A'],
+['Пита с яблоком','s',200,'Яблоко, корица, сахарная пудра','#F2A06A'],['Пита с вишней','s',210,'Кислая вишня из Шумадии','#D9576A'],['Кифла с джемом','s',80,'Мягкий рогалик','#F0C47A'],
+['Йогурт домашний','d',100,'К бурекам — обязательно','#F4F1E8'],['Кофе домаћа','d',150,'Сербский кофе в джезве','#7A4A2E']];
+function ill(c,k){return k==='d'?`<svg viewBox="0 0 100 100"><path d="M28 30h44l-6 56H34z" fill="${c}" stroke="#3B1F12" stroke-width="4"/><path d="M72 44h8a8 8 0 0 1 0 16h-10" fill="none" stroke="#3B1F12" stroke-width="4"/></svg>`:
+ k==='s'?`<svg viewBox="0 0 100 100"><path d="M12 70 Q50 10 88 70Z" fill="${c}" stroke="#3B1F12" stroke-width="4"/><path d="M30 56 l8 -10 M50 50 l0 -12 M70 56 l-8 -10" stroke="#3B1F12" stroke-width="4"/></svg>`:
+ `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="${c}" stroke="#3B1F12" stroke-width="4"/><path d="M50 50 m-6 0 a6 6 0 1 1 12 0 a14 14 0 1 1 -28 0 a22 22 0 1 1 44 0 a30 30 0 1 1 -60 0" fill="none" stroke="#3B1F12" stroke-width="3"/></svg>`}
+const cart={};
+function mn(c){$('mn').innerHTML=M.map((m,i)=>c==='all'||m[1]===c?`<div class="it"><div class="im" style="background:${m[4]}33">${ill(m[4],m[1])}</div><h3>${m[0]}</h3><p>${m[3]}</p><div class="ft"><span class="pr">${m[2]} RSD</span><button class="ad" data-i="${i}" aria-label="Добавить">+</button></div></div>`:'').join('')}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));mn(b.dataset.c)};
+$('mn').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;cart[i]=(cart[i]||0)+1;const n=Object.values(cart).reduce((a,b)=>a+b,0),s=Object.entries(cart).reduce((a,[i,k])=>a+M[i][2]*k,0);
+ $('trt').innerHTML=`<b>${n} шт.</b> · ${s} RSD · заберёте через 15 мин`;$('tray').classList.add('op');b.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:300})};
+$('trb').onclick=()=>{$('trt').innerHTML='✓ Заказ принят! Номер <b>Б-'+Math.floor(100+Math.random()*900)+'</b> — покажите на кассе';$('trb').style.display='none';setTimeout(()=>{$('tray').classList.remove('op');$('trb').style.display='';for(const k in cart)delete cart[k]},3500)};
+const n=new Date(),h=n.getHours(),d=n.getDay();const open=d===0?h>=7&&h<15:h>=6&&h<22;$('openNow').textContent=open?'● Сейчас открыто':'○ Сейчас закрыто';
+document.querySelector('.sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.body.classList.remove('before','after');document.body.classList.add(b.dataset.v);document.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));$('nt').parentElement.style.display=b.dataset.v==='after'?'flex':'none';scrollTo(0,0)};
+$('nt').onchange=e=>document.body.classList.toggle('notes',e.target.checked);
+mn('all');
+</script>
+</body>
+</html>
