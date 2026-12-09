@@ -29,6 +29,7 @@ body.before .after,body.after .before{display:none}
 .before .side b{display:block;background:#8B4513;color:#fff;padding:3px 6px;margin:8px 0 4px}
 .before h2{font:bold 20px Georgia;color:#7B1E14;border-bottom:1px solid #ccc;margin:8px 0}
 .before .menu td{border:1px solid #bbb;padding:4px 6px;font:12px Arial}.before .menu tr:nth-child(odd){background:#F7F0D8}
+.before .oldph{display:block;width:100%;height:190px;object-fit:fill;border:3px ridge #c0c0c0;filter:saturate(1.7) contrast(1.35) brightness(1.08)}
 .before .ph{width:100%;height:150px;background:#ccc;display:flex;align-items:center;justify-content:center;color:#666;border:1px solid #999;font:italic 12px Arial}
 .before .cnt{font:11px Arial;text-align:center;padding:8px;background:#DDD;border-top:2px solid #999}
 .before .blink{animation:bl 1s steps(1) infinite;color:red;font-weight:bold}@keyframes bl{50%{opacity:0}}
@@ -47,7 +48,8 @@ body.before .after,body.after .before{display:none}
 .after .hero h1{font-size:clamp(56px,8.6vw,136px)}.after .hero h1 em{font-style:normal;color:var(--or)}
 .after .hand{font:600 30px Caveat;color:var(--or);transform:rotate(-4deg);display:inline-block}
 .after .plate{aspect-ratio:1;border-radius:50%;background:var(--ye);position:relative;display:grid;place-items:center}
-.after .plate svg{width:86%;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.after .plate svg{width:86%;animation:sp 40s linear infinite}.after .plate .pp{width:84%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 14px #fff,0 30px 50px rgba(59,31,18,.25)}.after .plate .pp img{width:100%;height:100%;object-fit:cover}.after .stk{z-index:2}
+.after .pics{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;margin-top:18px}.after .pics figure{margin:0;border-radius:32px;overflow:hidden;position:relative;aspect-ratio:4/3}.after .pics img{width:100%;height:100%;object-fit:cover;display:block}.after .pics figcaption{position:absolute;left:14px;bottom:14px;background:var(--cr);color:var(--br);border-radius:100px;padding:6px 14px;font-size:14px;font-weight:600}@keyframes sp{to{transform:rotate(360deg)}}
 .after .stk{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 10px 30px rgba(59,31,18,.15);font-size:15px}
 .after .tick{background:var(--br);color:var(--cr);overflow:hidden;white-space:nowrap;padding:16px 0;font:900 26px Rubik;text-transform:uppercase}.after .tick div{display:inline-block;animation:mq2 20s linear infinite}.after .tick span{margin:0 22px}.after .tick b{color:var(--ye)}
 @keyframes mq2{to{transform:translateX(-50%)}}
@@ -73,6 +75,7 @@ body.before .after,body.after .before{display:none}
 body.notes .note{display:block}
 .rel{position:relative}
 @media(max-width:860px){.after nav{display:none}.after .hero,.after .ab{grid-template-columns:1fr}.after .mn{grid-template-columns:1fr 1fr;gap:12px}.after .it{padding:12px;border-radius:20px}.after .it h3{font-size:17px}.after .it p{display:none}.after .it .pr{font-size:18px}.after .it .ad{width:38px;height:38px}
+ .after .pics{grid-template-columns:1fr 1fr}.after .pics figure:nth-child(2){grid-column:1/-1;order:-1}
  .after .ab>div{padding:26px}.after .plate{max-width:380px;width:100%;margin:0 auto}.sw button{padding:10px 14px}.sw .nt span{display:none}.note{max-width:170px;font-size:12px}
  .before{font-size:12px}.before .side{display:none}.before .hdr{font-size:24px}}
 </style>
@@ -85,7 +88,7 @@ body.notes .note{display:block}
  <div class="nav"><a href="#">Главная</a>|<a href="#">О нас</a>|<a href="#">Продукция</a>|<a href="#">Цены</a>|<a href="#">Гостевая книга</a>|<a href="#">Контакты</a></div>
  <table><tr><td class="side"><b>НОВОСТИ</b>12.03.2016 — сайт открылся!<br>01.06.2017 — новые цены<br><b>МЫ В СОЦСЕТЯХ</b><u style="color:#00E">Одноклассники</u><br><b>ОПРОС</b>Как вам наш сайт?<br><input type="radio" name="o"> Хорошо<br><input type="radio" name="o"> Отлично<br><button>Голосовать</button><br><b>СЧЁТЧИК</b><span class="counter">004817</span></td>
  <td><h2>Добро пожаловать!</h2><p>Наша пекарня работает с 1999 года и предлагает своим клиентам широкий ассортимент хлебобулочных изделий высокого качества по доступным ценам. Мы используем только качественные ингредиенты. Приходите к нам и вы не пожалеете!!! Также мы принимаем заказы на торты и выпечку для праздников, свадеб, дней рождения и корпоративов. Подробности по телефону.</p><br>
- <div class="ph">[ фото пекарни.jpg — 2.4 МБ ]</div><br>
+ <img class="oldph" src="img/p2.webp" alt="фото пекарни.jpg" title="фото пекарни.jpg"><div style="font:italic 11px Arial;color:#666">фото пекарни.jpg (2.4 МБ) — нажмите чтобы увеличить!!!</div><br>
  <h2>Наша продукция и цены <span class="blink">NEW!</span></h2>
  <table class="menu"><tr><td><b>Наименование</b></td><td><b>Цена</b></td></tr><tr><td>Бурек с мясом</td><td>220 дин.</td></tr><tr><td>Бурек с сыром</td><td>200 дин.</td></tr><tr><td>Бурек с картошкой</td><td>190 дин.</td></tr><tr><td>Пита с яблоком</td><td>180 дин.</td></tr><tr><td>Кифла</td><td>60 дин.</td></tr><tr><td>Йогурт</td><td>90 дин.</td></tr><tr><td colspan="2"><i>Цены могут меняться. Уточняйте по телефону.</i></td></tr></table><br>
  <p><b>Адрес:</b> ул. Неманина 00 (рядом с остановкой)<br><b>Тел:</b> 011/000-000 <b>Моб:</b> 06x/000-00-00<br><b>Время работы:</b> с 6 до 22 кроме воскресенья</p></td></tr></table>
@@ -99,12 +102,10 @@ body.notes .note{display:block}
 <div class="w hero rel">
  <div><span class="hand">горячий с 6 утра ✦</span><h1>Бурек <em>прямо</em> из печи</h1><p style="font-size:19px;color:#7A5B4A;margin:22px 0 30px;max-width:460px">Семейная пекарня на Врачаре с 1999 года. Закажите онлайн — заберёте без очереди через 15 минут.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="bt o" href="#menu">Смотреть меню</a><a class="bt" href="#about">Как добраться</a></div></div>
- <div class="plate" style="position:relative"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#E9A24A"/>
- <g fill="none" stroke="#B86A1C" stroke-width="5" stroke-linecap="round"><path d="M100 100 m-10 0 a10 10 0 1 1 20 0 a20 20 0 1 1 -40 0 a30 30 0 1 1 60 0 a40 40 0 1 1 -80 0 a50 50 0 1 1 100 0 a60 60 0 1 1 -120 0 a70 70 0 1 1 140 0"/></g>
- <circle cx="70" cy="60" r="3" fill="#3B1F12"/><circle cx="130" cy="80" r="3" fill="#3B1F12"/><circle cx="110" cy="140" r="3" fill="#3B1F12"/><circle cx="60" cy="125" r="3" fill="#3B1F12"/></svg>
+ <div class="plate" style="position:relative"><div class="pp"><img src="img/p22.webp" alt="Свежий бурек"></div>
  <span class="stk" style="left:-4%;top:16%">⭐ 4,8 в Google</span><span class="stk" style="right:-2%;bottom:18%">🔥 250 RSD</span></div>
  <span class="note" data-n="2" style="left:22px;top:250px"><b>Было: «Добро пожаловать!!!»</b>Заголовок теперь говорит, что здесь продают и почему стоит зайти.</span>
- <span class="note" data-n="3" style="right:30px;top:30px"><b>Было: фото 2,4 МБ</b>Лёгкая иллюстрация + рейтинг Google вместо тяжёлой картинки.</span>
+ <span class="note" data-n="3" style="right:30px;top:30px"><b>Было: фото 2,4 МБ</b>То же фото, но сжато в WebP до ~80 КБ — плюс рейтинг Google.</span>
 </div>
 <div class="tick"><div><span>Мясо</span><b>✦</b><span>Сыр</span><b>✦</b><span>Картошка</span><b>✦</b><span>Яблоко</span><b>✦</b><span>Вишня</span><b>✦</b><span>Мясо</span><b>✦</b><span>Сыр</span><b>✦</b><span>Картошка</span><b>✦</b><span>Яблоко</span><b>✦</b><span>Вишня</span><b>✦</b></div></div>
 
@@ -117,7 +118,7 @@ body.notes .note{display:block}
  <svg viewBox="0 0 400 180" style="width:100%;margin-top:20px;border-radius:18px;background:#4E2C1C"><g stroke="#6B4130" stroke-width="12"><path d="M0 60 H400M0 140 H400M120 0 V180M300 0 V180"/></g><circle cx="210" cy="100" r="26" fill="#F25C05" opacity=".3"><animate attributeName="r" values="14;30;14" dur="2s" repeatCount="indefinite"/></circle><circle cx="210" cy="100" r="10" fill="#F25C05"/><text x="226" y="92" fill="#FFF6EA" font-family="Rubik" font-weight="700" font-size="14">Бурек</text></svg></div>
  <div style="background:var(--ye)"><h3>Открыто</h3><p id="openNow" style="font-weight:700;font-size:20px"></p><div class="hours"><span>Пн–Сб</span><span>06:00 – 22:00</span><span>Вс</span><span>07:00 – 15:00</span></div><p style="margin-top:18px">📞 +381 11 000 0000 · Viber</p></div>
  <span class="note" data-n="5" style="left:30px;top:-20px"><b>Было: адрес текстом внизу</b>Карта и статус «открыто сейчас» — главные вопросы гостя.</span>
-</div></section>
+</div><div class="w"><div class="pics"><figure><img src="img/p13.webp" alt="Пекарь замешивает тесто" loading="lazy"><figcaption>Тесто тянем вручную</figcaption></figure><figure><img src="img/p36.webp" alt="Витрина пекарни" loading="lazy"><figcaption>Витрина с 6 утра</figcaption></figure><figure><img src="img/p27.webp" alt="Кофе и выпечка" loading="lazy"><figcaption>Кофе — 150 RSD</figcaption></figure></div></section>
 <footer><div class="w"><span>© 2026 Пекарня «Бурек» · Белград</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
 <div class="tray" id="tray"><span id="trt"></span><button class="bt o" id="trb">Оформить</button></div>
 </div>
