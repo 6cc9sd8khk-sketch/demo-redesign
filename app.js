@@ -2,7 +2,7 @@
 (()=>{
 const {$,$$,reduce,fine}=Kit;Kit.hold=!reduce;
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('op');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('op'),2200)};
-const rsd=n=>n.toLocaleString('ru-RU')+' RSD';
+const rsd=n=>n.toLocaleString('ru-RU')+' ₽';
 
 /* ── иллюстрации выпечки ── */
 function spiral(cx,cy,r0,r1,turns){let d='';const N=turns*40;for(let k=0;k<=N;k++){const t=k/N,a=t*turns*Math.PI*2,r=r0+(r1-r0)*t;d+=(k?'L':'M')+(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1)}return d}
@@ -14,22 +14,22 @@ function ill(k,f){
   if(k==='yo')return `<svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="138" rx="60" ry="10" fill="#2B1A10" opacity=".1"/><path d="M62 40H138L128 134H72Z" fill="#fff" stroke="#2B1A10" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="30" width="84" height="14" rx="4" fill="${f}"/><rect x="72" y="70" width="56" height="34" rx="6" fill="${f}" opacity=".85"/><text x="100" y="93" text-anchor="middle" font-family="Unbounded" font-size="12" fill="#fff">ЙОГУРТ</text></svg>`;
   return `<svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="96" cy="134" rx="66" ry="11" fill="#2B1A10" opacity=".12"/><path d="M84 40q-8-10 0-20M100 40q-8-10 0-20M116 40q-8-10 0-20" stroke="#B9A796" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M58 50H138V96Q138 128 98 128Q58 128 58 96Z" fill="#fff" stroke="#2B1A10" stroke-width="3"/><path d="M138 62Q162 62 160 82Q158 98 136 98" fill="none" stroke="#2B1A10" stroke-width="3"/><ellipse cx="98" cy="52" rx="38" ry="7" fill="${f}"/></svg>`}
 
-const M=[['Бурек с мясом','b','bu','#8A3B22',290,'Говядина, лук, перец. Хит с 1999 года',1],['Бурек с сыром','b','bu','#FFF6DC',260,'Мягкий сир и кајмак',0],['Бурек с картошкой','b','bu','#F6D58B',240,'Картофель, лук, чёрный перец',0],['Бурек со шпинатом','b','bu','#5C8F3A',270,'Шпинат и брынза',0],
- ['Пита с яблоком','s','pi','#E5C15A',220,'Яблоки, корица, орехи',0],['Пита с вишней','s','pi','#B3243A',230,'Кислая вишня из Шумадии',1],['Кифлы, 2 шт','s','ki','',120,'Мягкие рогалики с кунжутом',0],['Круассан с джемом','s','cr','#C8323A',180,'Сливочное масло, малиновый джем',0],
- ['Йогурт','d','yo','#2F6FB5',120,'Классика к буреку',1],['Домашний кофе','d','co','#5A3420',150,'Кафа по-сербски, в джезве',0],['Капучино','d','co','#C79A6B',220,'Двойной эспрессо и молоко',0],['Боза','d','yo','#C9A24A',140,'Традиционный напиток из кукурузы',0]]
+const M=[['Бурек с мясом','b','bu','#8A3B22',290,'Говядина, лук, перец. Хит с 1999 года',1],['Бурек с сыром','b','bu','#FFF6DC',260,'Мягкий сыр и каймак',0],['Бурек с картошкой','b','bu','#F6D58B',240,'Картофель, лук, чёрный перец',0],['Бурек со шпинатом','b','bu','#5C8F3A',270,'Шпинат и брынза',0],
+ ['Пита с яблоком','s','pi','#E5C15A',220,'Яблоки, корица, орехи',0],['Пита с вишней','s','pi','#B3243A',230,'Кислая вишня из сада',1],['Кифлы, 2 шт','s','ki','',120,'Мягкие рогалики с кунжутом',0],['Круассан с джемом','s','cr','#C8323A',180,'Сливочное масло, малиновый джем',0],
+ ['Йогурт','d','yo','#2F6FB5',120,'Классика к буреку',1],['Домашний кофе','d','co','#5A3420',150,'Кофе по-турецки, в джезве',0],['Капучино','d','co','#C79A6B',220,'Двойной эспрессо и молоко',0],['Боза','d','yo','#C9A24A',140,'Традиционный напиток из кукурузы',0]]
  .map((r,i)=>({i,n:r[0],c:r[1],k:r[2],f:r[3],p:r[4],d:r[5],hot:r[6]}));
 const BG={b:'#FCE7CF',s:'#FBE0DA',d:'#E3ECF5'};
 
 /* мини-меню в окне */
-$('#nwc').innerHTML=[0,1,4,8].map(i=>{const m=M[i];return `<div>${ill(m.k,m.f)}${m.n}<span>${m.p} RSD<i>+</i></span></div>`}).join('');
+$('#nwc').innerHTML=[0,1,4,8].map(i=>{const m=M[i];return `<div>${ill(m.k,m.f)}${m.n}<span>${m.p} ₽<i>+</i></span></div>`}).join('');
 
 /* ── карта ── */
-function mapSVG(id){return `<svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-label="Карта: пекарня на Неманиной, рядом площадь Славия">
+function mapSVG(id){return `<svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-label="Карта: пекарня на Неманиной, рядом площадь Китай-город">
  <rect width="600" height="460" fill="#EBDCC3"/>
  ${[[20,20,150,110],[190,20,120,110],[330,20,250,70],[20,150,150,130],[330,110,110,170],[460,110,120,170],[20,300,240,140],[280,300,140,140],[440,300,140,140]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#E2CFAF"/>`).join('')}
- <circle cx="250" cy="210" r="62" fill="#F7EBD6"/><circle cx="250" cy="210" r="40" fill="#BBD7A1"/><text x="250" y="214" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="15" fill="#3F6B2A">Славия</text>
+ <circle cx="250" cy="210" r="62" fill="#F7EBD6"/><circle cx="250" cy="210" r="40" fill="#BBD7A1"/><text x="250" y="214" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="15" fill="#3F6B2A">Китай-город</text>
  <path d="M0 140H600M0 290H600M180 0V460M320 0V460M450 110V460" stroke="#F7EBD6" stroke-width="14"/>
- <text x="590" y="132" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#8B7766">НЕМАНИНА</text>
+ <text x="590" y="132" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#8B7766">ПОКРОВКА</text>
  <path id="${id}r" d="M296 236Q330 250 360 290T430 360" fill="none" stroke="#E8762B" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
  <g transform="translate(430 360)"><circle r="30" fill="#E8762B" opacity=".2"><animate attributeName="r" values="14;40;14" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;0;.4" dur="2.4s" repeatCount="indefinite"/></circle><path d="M0 0C-16-18-16-40 0-44C16-40 16-18 0 0Z" fill="#2B1A10" transform="translate(0 -2)"/><circle cy="-30" r="7" fill="#E8762B"/></g>
  <g transform="translate(430 300)"><rect x="-60" y="-50" width="120" height="34" rx="17" fill="#2B1A10"/><text y="-28" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="15" fill="#fff">Бурек</text></g>
@@ -38,10 +38,10 @@ function mapSVG(id){return `<svg viewBox="0 0 600 460" preserveAspectRatio="xMid
 </svg>`}
 $('#nwmap').innerHTML=mapSVG('a');$('#bkmap').innerHTML=mapSVG('b');
 
-/* ── время в Белграде ── */
+/* ── время в Москве ── */
 const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const HRS=d=>d===6?[7,15]:[6,22];
-function bg(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Belgrade',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+function bg(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),h:+p.hour,m:+p.minute,s:+p.second}}
 function status(){const t=bg(),[o,c]=HRS(t.d),now=t.h+t.m/60,open=now>=o&&now<c;
   const st=$('#bst');st.classList.toggle('cl',!open);st.lastChild.textContent=open?'Открыто':'Закрыто';
@@ -70,12 +70,12 @@ function close(){dr.classList.remove('op');ovl.classList.remove('op');Kit.start(
 $('#ordB').addEventListener('click',open);fab.addEventListener('click',open);ovl.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function slots(){const t=bg(),base=t.h*60+t.m;return [15,30,45,60].map(a=>{let v=Math.ceil((base+a)/5)*5;return `${String(Math.floor(v/60)%24).padStart(2,'0')}:${String(v%60).padStart(2,'0')}`})}
 function drawer(){let h=`<div class="dr-h"><h3>${step==='ok'?'Ждём вас':'Заказ'}</h3><button type="button" data-x aria-label="Закрыть">✕</button></div>`;
-  if(step==='ok'){dr.innerHTML=h+`<div class="dr-ok"><p>Код заказа — покажите на кассе</p><div class="cd">${dr._code}</div><p>Заберите к <b style="color:var(--br)">${dr._t}</b> на Неманиной, 00. Оплата на месте. Мы написали в Viber, когда будет готово.</p><button class="btn" type="button" data-x>Готово</button></div>`;return}
+  if(step==='ok'){dr.innerHTML=h+`<div class="dr-ok"><p>Код заказа — покажите на кассе</p><div class="cd">${dr._code}</div><p>Заберите к <b style="color:var(--br)">${dr._t}</b> на Покровке, 00. Оплата на месте. Мы написали в Telegram, когда будет готово.</p><button class="btn" type="button" data-x>Готово</button></div>`;return}
   if(!cnt()){dr.innerHTML=h+`<div class="dr-e"><p style="font:600 26px Unbounded;color:var(--br);letter-spacing:-.04em">Пока пусто</p><p style="margin:8px 0 22px">Начните с бурека с мясом — его берут чаще всего.</p><button class="btn" type="button" data-go>К меню</button></div>`;return}
   const S=slots();
   h+=`<div class="dr-l">${[...O].map(([i,q])=>{const m=M[i];return `<div class="ci"><div class="il" style="background:${BG[m.c]}">${ill(m.k,m.f)}</div><div><b>${m.n}</b><div class="qt"><button type="button" data-q="${i}" data-d="-1" aria-label="Меньше">−</button><span>${q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Больше">+</button></div></div><span>${rsd(m.p*q)}</span></div>`}).join('')}</div>
    <div class="dr-f"><p style="font:700 13px Manrope;color:#8B7766">Заберу в</p><div class="sl">${S.map((t,k)=>`<button type="button" data-s="${k}"${k===slot?' class="on"':''}>${t}<small>через ${[15,30,45,60][k]} мин</small></button>`).join('')}</div>
-   <input id="oN" placeholder="Имя" autocomplete="given-name" value="${dr._n||''}"><input id="oP" placeholder="Телефон для Viber" inputmode="tel" autocomplete="tel" value="${dr._p||''}">
+   <input id="oN" placeholder="Имя" autocomplete="given-name" value="${dr._n||''}"><input id="oP" placeholder="Телефон для Telegram" inputmode="tel" autocomplete="tel" value="${dr._p||''}">
    <div class="tt"><small>Итого · оплата на месте</small><span>${rsd(sum())}</span></div><button class="btn" type="button" data-ok>Оформить к ${S[slot]}</button></div>`;
   dr.innerHTML=h}
 const keep=()=>{const n=$('#oN'),p=$('#oP');if(n)dr._n=n.value;if(p)dr._p=p.value};
@@ -105,7 +105,7 @@ let tmP=-1,zon=-2;
 function tmDraw(p){tmP=p;const y=p*1350;nw.style.clipPath=`inset(0 0 ${((1-p)*100).toFixed(2)}% 0)`;scn.style.top=(y*S)+'px';scn.style.opacity=p>0&&p<1?1:0;
   const z=p<=0?-1:y<140?0:y<650?1:y<1060?2:3;if(z!==zon){zon=z;nts.forEach((n,k)=>n.classList.toggle('on',k===z||(p>=1&&innerWidth>900)))}
   MET.forEach(([a,b,f],k)=>{const v=a+(b-a)*p,el=$('#m'+k);el.textContent=f(v);el.className=p>.5?'g':'r';$('#u'+k).style.width=(p*100)+'%'});
-  const yr=Math.round(2016+10*p);$('#bwY').textContent=yr;const nu=p>.04;$('#bwL').textContent=nu?'🔒':'⚠ не защищено';$('#bwL').className=nu?'ok':'';$('#bwU').textContent=nu?'burek.rs':'www.burek-pekara.rs/index.htm'}
+  const yr=Math.round(2016+10*p);$('#bwY').textContent=yr;const nu=p>.04;$('#bwL').textContent=nu?'🔒':'⚠ не защищено';$('#bwL').className=nu?'ok':'';$('#bwU').textContent=nu?'burek.ru':'www.burek-pekarnya.ru/index.htm'}
 
 grid(false);
 const pl=$('.pl');
