@@ -318,3 +318,12 @@ img{display:block;max-width:100%}
   .sl{grid-template-columns:1fr 1fr}
 }
 .w{padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ===== Редакция v4: меньше шума ===== */
+:root{--cr:#C4622B;--k-grain:0}
+h1,h2,h3{font-weight:400;letter-spacing:-.03em}
+.mono,.ey{font:500 13px/1.4 Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.in-st{display:none}
+.in h1 .yo.nu{font-weight:400;letter-spacing:-.03em}
+.bk-h h2 i,.cta h2 i{color:inherit}
+.btn{font-weight:600}
