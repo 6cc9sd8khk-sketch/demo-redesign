@@ -1,7 +1,11 @@
-Фото: CC0 / public domain (StockSnap, WordPress Photo Directory, Wikimedia Commons через Openverse). Атрибуция не требуется.
+Фото: Wikimedia Commons.
 
-p36.webp  Bread Pastry — Roman Kraft (stocksnap, cc0) https://stocksnap.io/photo/bread-pastry-73EV0ODLNO
-p22.webp  Sandwich Bread — Brooke Cagle (stocksnap, cc0) https://stocksnap.io/photo/sandwich-bread-NS5Q6MVMZQ
-p27.webp  Croissants Jam — JESHOOTS.com (stocksnap, cc0) https://stocksnap.io/photo/croissants-jam-3D88A11AF9
-p2.webp  Bread Bakery — Drew Coffman (stocksnap, cc0) https://stocksnap.io/photo/bread-bakery-EA1243E167
-p13.webp  Baking Pastry — Social Strength (stocksnap, cc0) https://stocksnap.io/photo/baking-pastry-CQRBOKPP8S
+spiral.webp   Bosnian börek — BosnianGourmet, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bosnian_b%C3%B6rek.jpg
+oven.webp     Бурек1111 — Lili Arsova, CC0 — https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%80%D0%B5%D0%BA1111.jpg
+meat.webp     Meat burek (GAK bakery, Belgrade, Serbia) — Petar Milošević, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Meat_burek_(GAK_bakery,_Belgrade,_Serbia).jpg
+cheese.webp   Бурек со сирење — Тиверополник, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%80%D0%B5%D0%BA_%D1%81%D0%BE_%D1%81%D0%B8%D1%80%D0%B5%D1%9A%D0%B5.jpg
+spinach.webp  Spinach burek in Kruja — Arianit, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Spinach_burek_in_Kruja.jpg
+cherry.webp   Homemade pie (burek) with cherries 01 — Milica Buha, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Homemade_pie_(burek)_with_cherries_01.jpg
+flaky.webp    Burek photo Moma SM — Moma SM, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Burek_photo_Moma_SM.jpg
+
+Изменения: кадрирование и сжатие в WebP. Производные фото распространяются на тех же условиях (CC BY-SA 4.0).
